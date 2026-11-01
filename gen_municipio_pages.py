@@ -43,8 +43,8 @@ TODAY = datetime.date.today().isoformat()
 # --- Presupuesto de rastreo (GSC, 23/Sep/2026) --------------------------------
 # El "tail" de municipios sin demanda (baja población Y sin dato de alquiler)
 # pasa a <meta robots="noindex,follow"> y se excluye del sitemap, para concentrar
-# el crawl budget en las fichas útiles. Reversible: NOINDEX_POP = 0.
-NOINDEX_POP = int(os.environ.get("MUN_NOINDEX_POP", "250"))
+# el crawl budget en las fichas útiles. Reversible: NOINDEX_POP = 0; actual 3000.
+NOINDEX_POP = int(os.environ.get("MUN_NOINDEX_POP", "3000"))
 def es_tail(muni, pop):
     return (pop or 0) < NOINDEX_POP and muni not in VIA
 # -----------------------------------------------------------------------------
